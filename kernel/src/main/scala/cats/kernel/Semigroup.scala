@@ -104,7 +104,7 @@ trait Semigroup[@sp(Int, Long, Float, Double) A] extends Any with Serializable {
     as.reduceOption(combine)
 
   /**
-   * return a semigroup that reverses the order so combine(a, b) == reverse.combine(b, a)
+   * Return a semigroup that reverses the order so `combine(a, b) == reverse.combine(b, a)`
    */
   def reverse: Semigroup[A] =
     new Semigroup[A] {
@@ -115,8 +115,8 @@ trait Semigroup[@sp(Int, Long, Float, Double) A] extends Any with Serializable {
     }
 
   /**
-   * Between each pair of elements insert middle This name matches the term used in Foldable and Reducible and a similar
-   * Haskell function.
+   * Between each pair of elements insert middle. This name matches the term used in Foldable and Reducible and a
+   * similar Haskell function.
    */
   def intercalate(middle: A): Semigroup[A] =
     (a, b) => self.combine(a, self.combine(middle, b))

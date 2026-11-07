@@ -288,8 +288,10 @@ final class EitherOps[A, B](private val eab: Either[A, B]) extends AnyVal {
    *
    * If this `Either` is a `Left` then it will be returned as-is. If this `Either` is a `Right` and `that` `Either` is a
    * left, then `that` will be returned. If both `Either`s are `Right`s, then the `Semigroup[BB]` instance will be used
-   * to combine both values and return them as a `Right`. Note: If both `Either`s are `Left`s then their values are not
-   * combined. Use `Validated` if you prefer to combine `Left` values.
+   * to combine both values and return them as a `Right`.
+   *
+   * Note: If both `Either`s are `Left`s then their values are not combined. Use `Validated` if you prefer to combine
+   * `Left` values.
    *
    * Examples:
    * {{{
@@ -432,12 +434,11 @@ final class EitherObjectOps(private val either: Either.type) extends AnyVal {
    * Returns `Left(ifTrue)` when the `cond` is true, otherwise `Right(())`
    *
    * @example
-   *
-   * {{{
-   * val tooMany = 5
-   * val x: Int = ???
-   * Either.raiseWhen(x >= tooMany)(new IllegalArgumentException("Too many"))
-   * }}}
+   *   {{{
+   *   val tooMany = 5
+   *   val x: Int = ???
+   *   Either.raiseWhen(x >= tooMany)(new IllegalArgumentException("Too many"))
+   *   }}}
    */
   def raiseWhen[A](cond: Boolean)(ifTrue: => A): Either[A, Unit] =
     ApplicativeError[Either[A, *], A].raiseWhen(cond)(ifTrue)
@@ -446,12 +447,11 @@ final class EitherObjectOps(private val either: Either.type) extends AnyVal {
    * Returns `Left(ifFalse)` when `cond` is false, otherwise `Right(())`
    *
    * @example
-   *
-   * {{{
-   * val tooMany = 5
-   * val x: Int = ???
-   * Either.raiseUnless(x < tooMany)(new IllegalArgumentException("Too many"))
-   * }}}
+   *   {{{
+   *   val tooMany = 5
+   *   val x: Int = ???
+   *   Either.raiseUnless(x < tooMany)(new IllegalArgumentException("Too many"))
+   *   }}}
    */
   def raiseUnless[A](cond: Boolean)(ifFalse: => A): Either[A, Unit] =
     ApplicativeError[Either[A, *], A].raiseUnless(cond)(ifFalse)
