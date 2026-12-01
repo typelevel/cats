@@ -30,6 +30,11 @@ header a.home-link svg {
   }
 }
 
+#container {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
 h1,
 h2,
 h3,
@@ -57,7 +62,16 @@ main a:hover {
 }
 
 #sidebar {
+  width: calc(var(--nav-width) + env(safe-area-inset-left));
+  margin-left: calc((var(--nav-width) + env(safe-area-inset-left)) * -1);
+  padding-left: env(safe-area-inset-left);
   background-color: var(--bg-color);
+}
+
+@media (min-width: 1020px) {
+  #sidebar {
+    margin-left: 0;
+  }
 }
 
 #sidebar .nav-list li a {
@@ -81,6 +95,7 @@ main a:hover {
 }
 
 #page-nav {
+  right: calc(45px + env(safe-area-inset-right));
   background-color: transparent;
 }
 
@@ -130,11 +145,11 @@ main.content th {
   font-weight: 600;
 }
 
-main.content tbody > tr:nth-child(odd) {
+main.content tbody>tr:nth-child(odd) {
   background: none;
 }
 
-main.content tbody > tr:nth-child(even) {
+main.content tbody>tr:nth-child(even) {
   background-color: #f6f8fa;
 }
 
@@ -163,7 +178,7 @@ pre code .keyword,
 pre code .declaration-name,
 pre code .type-name {
   font-weight: bold;
-} 
+}
 
 main:not(.content) {
   max-width: 650px;
@@ -171,7 +186,7 @@ main:not(.content) {
   margin-bottom: 0;
 }
 
-#header-left > img {
+#header-left>img {
   display: block;
   margin: 0 auto;
 }
@@ -186,8 +201,27 @@ main:not(.content) {
   }
 }
 
+#header-left h2 {
+  text-wrap: pretty;
+}
+
+@media (max-width: 699px) {
+  #header-left {
+    padding: 0 20px;
+  }
+}
+
 #header {
   --landing-subtitle-font-size: 27px;
+  padding-left: max(5px, env(safe-area-inset-left));
+  padding-right: max(5px, env(safe-area-inset-right));
+}
+
+@media (min-width: 820px) {
+  #header {
+    padding-left: max(30px, env(safe-area-inset-left));
+    padding-right: max(30px, env(safe-area-inset-right));
+  }
 }
 
 #header #header-left a.button-link {
@@ -201,22 +235,29 @@ main:not(.content) {
   text-decoration: none;
 }
 
+#header-tint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  padding-top: 20px;
+  background-color: rgb(from var(--gradient-top) r g calc(b + 1));
+  background-clip: content-box;
+  pointer-events: none;
+}
+
 @supports (animation-timeline: scroll()) {
-  #header-tint {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 20px;
-    background-color: var(--gradient-top);
-    animation: header-tint-scroll linear both;
+  body:has(#header-tint) {
+    background-image: linear-gradient(var(--bg-color), var(--bg-color));
+    animation: landing-page-background linear both;
     animation-timeline: scroll(root);
-    animation-range: 0 20px;
+    animation-range: 0 1px;
   }
 
-  @keyframes header-tint-scroll {
-    to {
-      transform: translateY(-100%);
+  @keyframes landing-page-background {
+    from {
+      background-color: var(--gradient-top);
     }
   }
 }

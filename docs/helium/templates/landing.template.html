@@ -3,7 +3,7 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="generator" content="Typelevel Laika + Helium Theme" />
     <title>${?laika.site.metadata.title}</title>
     @:for(laika.site.metadata.authors)
@@ -13,12 +13,12 @@
       <meta name="description" content="${_}"/>
       <meta property="og:description" content="${_}"/>
     @:@
-    <meta name="theme-color" content="#122932"/>
+    <meta name="theme-color" content="#3a1819"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Cats"/>
     <meta property="og:title" content="${?laika.site.metadata.title}"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="theme-color" content="#2e8c7f"/>
+    <meta name="theme-color" content="#ea4c60"/>
     @:for(helium.site.favIcons)
       <link rel="icon" @:attribute(sizes, _.sizes) @:attribute(type, _.type) href="@:target(_.target)"/>
     @:@

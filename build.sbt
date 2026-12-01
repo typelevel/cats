@@ -413,7 +413,7 @@ lazy val docs = project
           )
           .site
           .landingPage(
-            logo = Some(Image.internal(Root / "img" / "cats-logo.svg", height = Some(px(199)), alt = Some(""))),
+            logo = Some(Image.internal(Root / "img" / "cats-logo.svg", height = Some(px(150)), alt = Some(""))),
             title = Some("Cats"),
             subtitle = Some("Functional Abstractions for Scala"),
             latestReleases = tlLatestVersion.value.toList.map(ReleaseInfo("Latest Release", _)),
