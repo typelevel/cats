@@ -65,8 +65,7 @@ trait GenBool[@sp(Int, Long) A] extends Any with DistributiveLattice[A] with Bou
  *
  * `BoolRng.asBool.asBoolRing` gives back the original `BoolRng`.
  *
- * @see
- *   [[algebra.lattice.GenBool.asBoolRing]]
+ * @see [[algebra.lattice.GenBool.asBoolRing]]
  */
 class GenBoolFromBoolRng[A](orig: BoolRng[A]) extends GenBool[A] {
   def zero: A = orig.zero

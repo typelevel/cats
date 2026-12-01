@@ -144,16 +144,13 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Reduce the elements of this structure down to a single value by applying the provided aggregation function in a
    * left-associative manner.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the result of combining the cumulative left-associative result of the
-   *   `f` operation over all of the elements.
+   * @return `None` if the structure is empty, otherwise the result of combining the cumulative left-associative result
+   *   of the `f` operation over all of the elements.
    *
-   * @see
-   *   [[reduceRightOption]] for a right-associative alternative.
+   * @see [[reduceRightOption]] for a right-associative alternative.
    *
-   * @see
-   *   [[Reducible#reduceLeft]] for a version that doesn't need to return an `Option` for structures that are guaranteed
-   *   to be non-empty.
+   * @see [[Reducible#reduceLeft]] for a version that doesn't need to return an `Option` for structures that are
+   *   guaranteed to be non-empty.
    *
    * Example:
    * {{{
@@ -174,15 +171,12 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Reduce the elements of this structure down to a single value by applying the provided aggregation function in a
    * right-associative manner.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the result of combining the cumulative right-associative result of
-   *   the `f` operation over the `A` elements.
+   * @return `None` if the structure is empty, otherwise the result of combining the cumulative right-associative result
+   *   of the `f` operation over the `A` elements.
    *
-   * @see
-   *   [[reduceLeftOption]] for a left-associative alternative
+   * @see [[reduceLeftOption]] for a left-associative alternative
    *
-   * @see
-   *   [[Reducible#reduceRight]] for a version that doesn't need to return an `Option` for structures that are
+   * @see [[Reducible#reduceRight]] for a version that doesn't need to return an `Option` for structures that are
    *   guaranteed to be non-empty.
    *
    * Example:
@@ -203,15 +197,12 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Find the minimum `A` item in this structure according to the `Order[A]`.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the minimum element wrapped in a `Some`.
+   * @return `None` if the structure is empty, otherwise the minimum element wrapped in a `Some`.
    *
-   * @see
-   *   [[Reducible#minimum]] for a version that doesn't need to return an `Option` for structures that are guaranteed to
-   *   be non-empty.
+   * @see [[Reducible#minimum]] for a version that doesn't need to return an `Option` for structures that are guaranteed
+   *   to be non-empty.
    *
-   * @see
-   *   [[maximumOption]] for maximum instead of minimum.
+   * @see [[maximumOption]] for maximum instead of minimum.
    */
   def minimumOption[A](fa: F[A])(implicit A: Order[A]): Option[A] =
     reduceLeftOption(fa)(A.min)
@@ -219,15 +210,12 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Find the maximum `A` item in this structure according to the `Order[A]`.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the maximum element wrapped in a `Some`.
+   * @return `None` if the structure is empty, otherwise the maximum element wrapped in a `Some`.
    *
-   * @see
-   *   [[Reducible#maximum]] for a version that doesn't need to return an `Option` for structures that are guaranteed to
-   *   be non-empty.
+   * @see [[Reducible#maximum]] for a version that doesn't need to return an `Option` for structures that are guaranteed
+   *   to be non-empty.
    *
-   * @see
-   *   [[minimumOption]] for minimum instead of maximum.
+   * @see [[minimumOption]] for minimum instead of maximum.
    */
   def maximumOption[A](fa: F[A])(implicit A: Order[A]): Option[A] =
     reduceLeftOption(fa)(A.max)
@@ -235,15 +223,12 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Find the minimum `A` item in this structure according to an `Order.by(f)`.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the minimum element wrapped in a `Some`.
+   * @return `None` if the structure is empty, otherwise the minimum element wrapped in a `Some`.
    *
-   * @see
-   *   [[Reducible#minimumBy]] for a version that doesn't need to return an `Option` for structures that are guaranteed
-   *   to be non-empty.
+   * @see [[Reducible#minimumBy]] for a version that doesn't need to return an `Option` for structures that are
+   *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[maximumByOption]] for maximum instead of minimum.
+   * @see [[maximumByOption]] for maximum instead of minimum.
    */
   def minimumByOption[A, B: Order](fa: F[A])(f: A => B): Option[A] =
     minimumOption(fa)(using Order.by(f))
@@ -251,15 +236,12 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Find the maximum `A` item in this structure according to an `Order.by(f)`.
    *
-   * @return
-   *   `None` if the structure is empty, otherwise the maximum element wrapped in a `Some`.
+   * @return `None` if the structure is empty, otherwise the maximum element wrapped in a `Some`.
    *
-   * @see
-   *   [[Reducible#maximumBy]] for a version that doesn't need to return an `Option` for structures that are guaranteed
-   *   to be non-empty.
+   * @see [[Reducible#maximumBy]] for a version that doesn't need to return an `Option` for structures that are
+   *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[minimumByOption]] for minimum instead of maximum.
+   * @see [[minimumByOption]] for minimum instead of maximum.
    */
   def maximumByOption[A, B: Order](fa: F[A])(f: A => B): Option[A] =
     maximumOption(fa)(using Order.by(f))
@@ -268,12 +250,10 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Find all the minimum `A` items in this structure. For all elements in the result Order.eqv(x, y) is true. Preserves
    * order.
    *
-   * @see
-   *   [[Reducible#minimumNel]] for a version that doesn't need to return an `Option` for structures that are guaranteed
-   *   to be non-empty.
+   * @see [[Reducible#minimumNel]] for a version that doesn't need to return an `Option` for structures that are
+   *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[maximumList]] for maximum instead of minimum.
+   * @see [[maximumList]] for maximum instead of minimum.
    */
   def minimumList[A](fa: F[A])(implicit A: Order[A]): List[A] =
     foldLeft(fa, List.empty[A]) {
@@ -286,12 +266,10 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Find all the maximum `A` items in this structure. For all elements in the result Order.eqv(x, y) is true. Preserves
    * order.
    *
-   * @see
-   *   [[Reducible#maximumNel]] for a version that doesn't need to return an `Option` for structures that are guaranteed
-   *   to be non-empty.
+   * @see [[Reducible#maximumNel]] for a version that doesn't need to return an `Option` for structures that are
+   *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[minimumList]] for minimum instead of maximum.
+   * @see [[minimumList]] for minimum instead of maximum.
    */
   def maximumList[A](fa: F[A])(implicit A: Order[A]): List[A] =
     foldLeft(fa, List.empty[A]) {
@@ -304,12 +282,10 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Find all the minimum `A` items in this structure according to an `Order.by(f)`. For all elements in the result
    * Order.eqv(x, y) is true. Preserves order.
    *
-   * @see
-   *   [[Reducible#minimumByNel]] for a version that doesn't need to return an `Option` for structures that are
+   * @see [[Reducible#minimumByNel]] for a version that doesn't need to return an `Option` for structures that are
    *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[maximumByList]] for maximum instead of minimum.
+   * @see [[maximumByList]] for maximum instead of minimum.
    */
   def minimumByList[A, B: Order](fa: F[A])(f: A => B): List[A] =
     minimumList(fa)(using Order.by(f))
@@ -318,12 +294,10 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
    * Find all the maximum `A` items in this structure according to an `Order.by(f)`. For all elements in the result
    * Order.eqv(x, y) is true. Preserves order.
    *
-   * @see
-   *   [[Reducible#maximumByNel]] for a version that doesn't need to return an `Option` for structures that are
+   * @see [[Reducible#maximumByNel]] for a version that doesn't need to return an `Option` for structures that are
    *   guaranteed to be non-empty.
    *
-   * @see
-   *   [[minimumByList]] for minimum instead of maximum.
+   * @see [[minimumByList]] for minimum instead of maximum.
    */
   def maximumByList[A, B: Order](fa: F[A])(f: A => B): List[A] =
     maximumList(fa)(using Order.by(f))
@@ -606,8 +580,7 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Alias for `traverseVoid`.
    *
-   * @deprecated
-   *   this method should be considered as deprecated and replaced by `traverseVoid`.
+   * @deprecated this method should be considered as deprecated and replaced by `traverseVoid`.
    */
   def traverse_[G[_], A, B](fa: F[A])(f: A => G[B])(implicit G: Applicative[G]): G[Unit] =
     traverseVoid(fa)(f)
@@ -634,8 +607,7 @@ trait Foldable[F[_]] extends UnorderedFoldable[F] with FoldableNFunctions[F] { s
   /**
    * Alias for `sequenceVoid`.
    *
-   * @deprecated
-   *   this method should be considered as deprecated and replaced by `sequenceVoid`.
+   * @deprecated this method should be considered as deprecated and replaced by `sequenceVoid`.
    */
   def sequence_[G[_]: Applicative, A](fga: F[G[A]]): G[Unit] =
     sequenceVoid(fga)

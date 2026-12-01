@@ -1049,13 +1049,10 @@ sealed private[data] trait IorFunctions {
   /**
    * Create an `Ior` from two Options if at least one of them is defined.
    *
-   * @param oa
-   *   an element (optional) for the left side of the `Ior`
-   * @param ob
-   *   an element (optional) for the right side of the `Ior`
+   * @param oa an element (optional) for the left side of the `Ior`
+   * @param ob an element (optional) for the right side of the `Ior`
    *
-   * @return
-   *   `None` if both `oa` and `ob` are `None`. Otherwise `Some` wrapping an [[Ior.Left]], [[Ior.Right]], or
+   * @return `None` if both `oa` and `ob` are `None`. Otherwise `Some` wrapping an [[Ior.Left]], [[Ior.Right]], or
    *   [[Ior.Both]] if `oa`, `ob`, or both are defined (respectively).
    *
    * Example:
@@ -1086,11 +1083,9 @@ sealed private[data] trait IorFunctions {
 
   /**
    * Create an `Ior` from an `Either`.
-   * @param eab
-   *   an `Either` from which the `Ior` should be created
+   * @param eab an `Either` from which the `Ior` should be created
    *
-   * @return
-   *   [[Ior.Left]] if the `Either` was a `Left`, or [[Ior.Right]] if the `Either` was a `Right`
+   * @return [[Ior.Left]] if the `Either` was a `Left`, or [[Ior.Right]] if the `Either` was a `Right`
    *
    * Example:
    * {{{

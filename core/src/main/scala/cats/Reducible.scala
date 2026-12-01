@@ -209,8 +209,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
   /**
    * Alias for `nonEmptyTraverseVoid`.
    *
-   * @deprecated
-   *   this method should be considered as deprecated and replaced by `nonEmptyTraverseVoid`.
+   * @deprecated this method should be considered as deprecated and replaced by `nonEmptyTraverseVoid`.
    */
   def nonEmptyTraverse_[G[_], A, B](fa: F[A])(f: A => G[B])(implicit G: Apply[G]): G[Unit] =
     nonEmptyTraverseVoid(fa)(f)
@@ -227,8 +226,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
   /**
    * Alias for `nonEmptySequenceVoid`.
    *
-   * @deprecated
-   *   this method should be considered as deprecated and replaced by `nonEmptySequenceVoid`.
+   * @deprecated this method should be considered as deprecated and replaced by `nonEmptySequenceVoid`.
    */
   def nonEmptySequence_[G[_], A](fga: F[G[A]])(implicit G: Apply[G]): G[Unit] =
     nonEmptySequenceVoid(fga)
@@ -253,8 +251,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
   /**
    * Find the minimum `A` item in this structure according to an `Order.by(f)`.
    *
-   * @see
-   *   [[maximumBy]] for maximum instead of minimum.
+   * @see [[maximumBy]] for maximum instead of minimum.
    */
   def minimumBy[A, B: Order](fa: F[A])(f: A => B): A =
     minimum(fa)(using Order.by(f))
@@ -262,8 +259,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
   /**
    * Find the maximum `A` item in this structure according to an `Order.by(f)`.
    *
-   * @see
-   *   [[minimumBy]] for minimum instead of maximum.
+   * @see [[minimumBy]] for minimum instead of maximum.
    */
   def maximumBy[A, B: Order](fa: F[A])(f: A => B): A =
     maximum(fa)(using Order.by(f))
@@ -272,8 +268,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
    * Find all the minimum `A` items in this structure. For all elements in the result Order.eqv(x, y) is true. Preserves
    * order.
    *
-   * @see
-   *   [[maximumNel]] for maximum instead of minimum.
+   * @see [[maximumNel]] for maximum instead of minimum.
    */
   def minimumNel[A](fa: F[A])(implicit A: Order[A]): NonEmptyList[A] =
     reduceLeftTo(fa)(NonEmptyList.one) {
@@ -286,8 +281,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
    * Find all the maximum `A` items in this structure. For all elements in the result Order.eqv(x, y) is true. Preserves
    * order.
    *
-   * @see
-   *   [[minimumNel]] for minimum instead of maximum.
+   * @see [[minimumNel]] for minimum instead of maximum.
    */
   def maximumNel[A](fa: F[A])(implicit A: Order[A]): NonEmptyList[A] =
     reduceLeftTo(fa)(NonEmptyList.one) {
@@ -300,8 +294,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
    * Find all the minimum `A` items in this structure according to an `Order.by(f)`. For all elements in the result
    * Order.eqv(x, y) is true. Preserves order.
    *
-   * @see
-   *   [[maximumByNel]] for maximum instead of minimum.
+   * @see [[maximumByNel]] for maximum instead of minimum.
    */
   def minimumByNel[A, B: Order](fa: F[A])(f: A => B): NonEmptyList[A] =
     minimumNel(fa)(using Order.by(f))
@@ -310,8 +303,7 @@ trait Reducible[F[_]] extends Foldable[F] { self =>
    * Find all the maximum `A` items in this structure according to an `Order.by(f)`. For all elements in the result
    * Order.eqv(x, y) is true. Preserves order.
    *
-   * @see
-   *   [[minimumByNel]] for minimum instead of maximum.
+   * @see [[minimumByNel]] for minimum instead of maximum.
    */
   def maximumByNel[A, B: Order](fa: F[A])(f: A => B): NonEmptyList[A] =
     maximumNel(fa)(using Order.by(f))

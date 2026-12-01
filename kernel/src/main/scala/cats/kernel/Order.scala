@@ -213,8 +213,7 @@ object Order extends OrderFunctions[Order] with OrderToOrderingConversion {
    *
    * This monoid is also a `Band[Order[A]]` since its combine operations is idempotent.
    *
-   * @see
-   *   [[Order.whenEqual]]
+   * @see [[Order.whenEqual]]
    */
   def whenEqualMonoid[A]: Monoid[Order[A]] & Band[Order[A]] =
     new Monoid[Order[A]] with Band[Order[A]] {

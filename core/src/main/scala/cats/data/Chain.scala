@@ -242,10 +242,8 @@ sealed abstract class Chain[+A] extends ChainCompat[A] {
 
   /**
    * Takes longest prefix of elements that satisfy a predicate.
-   * @param p
-   *   The predicate used to test elements.
-   * @return
-   *   the longest prefix of this chain whose elements all satisfy the predicate p.
+   * @param p The predicate used to test elements.
+   * @return the longest prefix of this chain whose elements all satisfy the predicate p.
    */
   final def takeWhile(p: A => Boolean): Chain[A] = {
     var result = Chain.empty[A]
@@ -353,10 +351,8 @@ sealed abstract class Chain[+A] extends ChainCompat[A] {
   /**
    * Drops longest prefix of elements that satisfy a predicate.
    *
-   * @param p
-   *   The predicate used to test elements.
-   * @return
-   *   the longest suffix of this sequence whose first element does not satisfy the predicate p.
+   * @param p The predicate used to test elements.
+   * @return the longest suffix of this sequence whose first element does not satisfy the predicate p.
    */
   final def dropWhile(p: A => Boolean): Chain[A] = {
     @tailrec
@@ -867,12 +863,10 @@ sealed abstract class Chain[+A] extends ChainCompat[A] {
    *
    * The method does not call `length` directly; its running time is `O(length min len)` instead of `O(length)`.
    *
-   * @param len
-   *   the test value that gets compared with the length.
-   * @return
-   *   a negative value if `this.length < len`, zero if `this.length == len` or a positive value if `this.length > len`.
-   * @note
-   *   an adapted version of
+   * @param len the test value that gets compared with the length.
+   * @return a negative value if `this.length < len`, zero if `this.length == len` or a positive value if
+   *   `this.length > len`.
+   * @note an adapted version of
    *   [[https://github.com/scala/scala/blob/v2.13.8/src/library/scala/collection/Iterable.scala#L272-L288 Iterable#sizeCompare]]
    *   from Scala Library v2.13.10 is used in a part of the implementation.
    *

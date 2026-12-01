@@ -35,13 +35,10 @@ import cats.data.EitherK
  * The behavior of the default instances for the InjectK type class are described thoroughly in "Data types a la carte"
  * (Swierstra 2008).
  *
- * @note
- *   Prior to cats 1.0, InjectK was known as [[Inject]].
+ * @note Prior to cats 1.0, InjectK was known as [[Inject]].
  *
- * @see
- *   [[http://www.staff.science.uu.nl/~swier004/publications/2008-jfp.pdf]]
- * @see
- *   [[Inject]] for injection for `Either`
+ * @see [[http://www.staff.science.uu.nl/~swier004/publications/2008-jfp.pdf]]
+ * @see [[Inject]] for injection for `Either`
  */
 abstract class InjectK[F[_], G[_]] {
   def inj: FunctionK[F, G]

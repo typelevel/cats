@@ -30,9 +30,8 @@ import scala.collection.immutable.SortedMap
 /**
  * Actual implementation for [[cats.data.NonEmptyChain]]
  *
- * @note
- *   This object is kept public for the sake of binary compatibility only and therefore is subject to changes in future
- *   versions of Cats. Do not use directly - use [[cats.data.NonEmptyChain]] instead.
+ * @note This object is kept public for the sake of binary compatibility only and therefore is subject to changes in
+ *   future versions of Cats. Do not use directly - use [[cats.data.NonEmptyChain]] instead.
  */
 object NonEmptyChainImpl extends NonEmptyChainInstances with ScalaVersionSpecificNonEmptyChainImpl {
   // The following 3 types are components of a technique to

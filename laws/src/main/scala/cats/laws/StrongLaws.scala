@@ -29,8 +29,7 @@ import cats.syntax.strong.*
 /**
  * Laws that must be obeyed by any `cats.functor.Strong`.
  *
- * @see
- *   [[https://arxiv.org/abs/1406.4823 E. Rivas, M. Jaskelioff Notions of Computation as Monoids, Chapter 7]]
+ * @see [[https://arxiv.org/abs/1406.4823 E. Rivas, M. Jaskelioff Notions of Computation as Monoids, Chapter 7]]
  * @see
  *   [[http://hackage.haskell.org/package/profunctors/docs/Data-Profunctor-Strong.html Haskell Data.Profunctor.Strong]]
  */

@@ -60,8 +60,7 @@ trait Apply[F[_]] extends Functor[F] with InvariantSemigroupal[F] with ApplyArit
   /**
    * Compose two actions, discarding any value produced by the first.
    *
-   * @see
-   *   [[productL]] to discard the value of the second instead.
+   * @see [[productL]] to discard the value of the second instead.
    *
    * Example:
    * {{{
@@ -95,8 +94,7 @@ trait Apply[F[_]] extends Functor[F] with InvariantSemigroupal[F] with ApplyArit
   /**
    * Compose two actions, discarding any value produced by the second.
    *
-   * @see
-   *   [[productR]] to discard the value of the first instead.
+   * @see [[productR]] to discard the value of the first instead.
    *
    * Example:
    * {{{

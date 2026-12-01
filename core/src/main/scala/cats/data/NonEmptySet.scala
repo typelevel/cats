@@ -31,9 +31,8 @@ import kernel.compat.scalaVersionSpecific.*
 /**
  * Actual implementation for [[cats.data.NonEmptySet]]
  *
- * @note
- *   This object is kept public for the sake of binary compatibility only and therefore is subject to changes in future
- *   versions of Cats. Do not use directly - use [[cats.data.NonEmptySet]] instead.
+ * @note This object is kept public for the sake of binary compatibility only and therefore is subject to changes in
+ *   future versions of Cats. Do not use directly - use [[cats.data.NonEmptySet]] instead.
  */
 object NonEmptySetImpl extends NonEmptySetInstances with Newtype {
 

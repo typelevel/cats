@@ -8,10 +8,8 @@ import scala.annotation.tailrec
  * Generate a range of boilerplate classes, those offering alternatives with 0-22 params and would be tedious to craft
  * by hand
  *
- * @author
- *   Miles Sabin
- * @author
- *   Kevin Wright
+ * @author Miles Sabin
+ * @author Kevin Wright
  */
 object Boilerplate {
   import scala.StringContext.*

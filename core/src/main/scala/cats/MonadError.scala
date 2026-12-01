@@ -84,15 +84,11 @@ trait MonadError[F[_], E] extends ApplicativeError[F, E] with Monad[F] {
    *
    * Implementations are free to override it in order to optimize error recovery.
    *
-   * @see
-   *   [[redeem]], [[attempt]] and [[handleErrorWith]]
+   * @see [[redeem]], [[attempt]] and [[handleErrorWith]]
    *
-   * @param fa
-   *   is the source whose result is going to get transformed
-   * @param recover
-   *   is the function that gets called to recover the source in case of error
-   * @param bind
-   *   is the function that gets to transform the source in case of success
+   * @param fa is the source whose result is going to get transformed
+   * @param recover is the function that gets called to recover the source in case of error
+   * @param bind is the function that gets to transform the source in case of success
    */
   def redeemWith[A, B](fa: F[A])(recover: E => F[B], bind: A => F[B]): F[B] =
     flatMap(attempt(fa))(_.fold(recover, bind))

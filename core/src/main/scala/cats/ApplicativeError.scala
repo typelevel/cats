@@ -88,22 +88,18 @@ trait ApplicativeError[F[_], E] extends Applicative[F] {
   /**
    * Handle any error, potentially recovering from it, by mapping it to an `F[A]` value.
    *
-   * @see
-   *   [[handleError]] to handle any error by simply mapping it to an `A` value instead of an `F[A]`.
+   * @see [[handleError]] to handle any error by simply mapping it to an `A` value instead of an `F[A]`.
    *
-   * @see
-   *   [[recoverWith]] to recover from only certain errors.
+   * @see [[recoverWith]] to recover from only certain errors.
    */
   def handleErrorWith[A](fa: F[A])(f: E => F[A]): F[A]
 
   /**
    * Handle any error, by mapping it to an `A` value.
    *
-   * @see
-   *   [[handleErrorWith]] to map to an `F[A]` value instead of simply an `A` value.
+   * @see [[handleErrorWith]] to map to an `F[A]` value instead of simply an `A` value.
    *
-   * @see
-   *   [[recover]] to only recover from certain errors.
+   * @see [[recover]] to only recover from certain errors.
    */
   def handleError[A](fa: F[A])(f: E => A): F[A] = handleErrorWith(fa)(f.andThen(pure))
 
@@ -122,10 +118,8 @@ trait ApplicativeError[F[_], E] extends Applicative[F] {
    * Without the `.voidError`, the Cats Effect runtime would consider an error in `ioa` to be unhandled and elevate it
    * to [[scala.concurrent.ExecutionContext.reportFailure ExecutionContext#reportFailure]].
    *
-   * @see
-   *   [[handleError]] to map to an `A` value instead of `Unit`.
-   * @see
-   *   [[https://github.com/typelevel/cats-effect/issues/3152 cats-effect#3152]]
+   * @see [[handleError]] to map to an `A` value instead of `Unit`.
+   * @see [[https://github.com/typelevel/cats-effect/issues/3152 cats-effect#3152]]
    */
   def voidError(fu: F[Unit]): F[Unit] = handleError(fu)(Function.const(()))
 
@@ -155,11 +149,9 @@ trait ApplicativeError[F[_], E] extends Applicative[F] {
   /**
    * Recover from certain errors by mapping them to an `A` value.
    *
-   * @see
-   *   [[handleError]] to handle any/all errors.
+   * @see [[handleError]] to handle any/all errors.
    *
-   * @see
-   *   [[recoverWith]] to recover from certain errors by mapping them to `F[A]` values.
+   * @see [[recoverWith]] to recover from certain errors by mapping them to `F[A]` values.
    */
   def recover[A](fa: F[A])(pf: PartialFunction[E, A]): F[A] =
     handleErrorWith(fa)(e => pf.andThen(pure(_)).applyOrElse(e, raiseError[A](_)))
@@ -167,11 +159,9 @@ trait ApplicativeError[F[_], E] extends Applicative[F] {
   /**
    * Recover from certain errors by mapping them to an `F[A]` value.
    *
-   * @see
-   *   [[handleErrorWith]] to handle any/all errors.
+   * @see [[handleErrorWith]] to handle any/all errors.
    *
-   * @see
-   *   [[recover]] to recover from certain errors by mapping them to `A` values.
+   * @see [[recover]] to recover from certain errors by mapping them to `A` values.
    */
   def recoverWith[A](fa: F[A])(pf: PartialFunction[E, F[A]]): F[A] =
     handleErrorWith(fa)(e => pf.applyOrElse(e, raiseError))
@@ -221,13 +211,10 @@ trait ApplicativeError[F[_], E] extends Applicative[F] {
    *
    * Implementations are free to override it in order to optimize error recovery.
    *
-   * @see
-   *   [[MonadError.redeemWith]], [[attempt]] and [[handleError]]
+   * @see [[MonadError.redeemWith]], [[attempt]] and [[handleError]]
    *
-   * @param fa
-   *   is the source whose result is going to get transformed
-   * @param recover
-   *   is the function that gets called to recover the source in case of error
+   * @param fa is the source whose result is going to get transformed
+   * @param recover is the function that gets called to recover the source in case of error
    */
   def redeem[A, B](fa: F[A])(recover: E => B, f: A => B): F[B] =
     handleError(map(fa)(f))(recover)

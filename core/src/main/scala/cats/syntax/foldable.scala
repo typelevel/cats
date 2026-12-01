@@ -53,8 +53,7 @@ final class NestedFoldableOps[F[_], G[_], A](private val fga: F[G[A]]) extends A
   def sequence_(implicit F: Foldable[F], G: Applicative[G]): G[Unit] = sequenceVoid
 
   /**
-   * @see
-   *   [[Foldable.foldK]].
+   * @see [[Foldable.foldK]].
    *
    * Example:
    * {{{

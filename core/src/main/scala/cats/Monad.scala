@@ -138,8 +138,7 @@ trait Monad[F[_]] extends FlatMap[F] with Applicative[F] {
    *
    * Based on a [[https://gist.github.com/1b92a6e338f4e1537692e748c54b9743 gist]] by Daniel Spiewak with a stack-safe
    * [[https://github.com/typelevel/cats/pull/3553#discussion_r468121480 implementation]] due to P. Oscar Boykin
-   * @see
-   *   See [[https://gitter.im/typelevel/cats-effect?at=5f297e4314c413356f56d230]] for the discussion.
+   * @see See [[https://gitter.im/typelevel/cats-effect?at=5f297e4314c413356f56d230]] for the discussion.
    */
 
   def ifElseM[A](branches: (F[Boolean], F[A])*)(els: F[A]): F[A] = {

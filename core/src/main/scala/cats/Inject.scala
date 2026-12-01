@@ -29,12 +29,10 @@ package cats
  * `a: A`.
  *
  * @since 1.0
- * @note
- *   Prior to cats 1.0, Inject handled injection for type constructors. For injection of type constructors, use
+ * @note Prior to cats 1.0, Inject handled injection for type constructors. For injection of type constructors, use
  *   [[InjectK]].
  *
- * @see
- *   [[InjectK]] for injection for [[cats.data.EitherK]]
+ * @see [[InjectK]] for injection for [[cats.data.EitherK]]
  */
 abstract class Inject[A, B] {
   def inj: A => B

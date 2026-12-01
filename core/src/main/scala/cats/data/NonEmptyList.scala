@@ -769,8 +769,7 @@ object NonEmptyList extends NonEmptyListInstances {
    *
    * The result will be `None` if the input list is empty and `Some` wrapping a `NonEmptyList` otherwise.
    *
-   * @see
-   *   [[fromListUnsafe]] for an unsafe version that throws an exception if the input list is empty.
+   * @see [[fromListUnsafe]] for an unsafe version that throws an exception if the input list is empty.
    */
   def fromList[A](l: List[A]): Option[NonEmptyList[A]] =
     l match {
@@ -781,8 +780,7 @@ object NonEmptyList extends NonEmptyListInstances {
   /**
    * Create a `NonEmptyList` from a `List`, or throw an `IllegalArgumentException` if the input list is empty.
    *
-   * @see
-   *   [[fromList]] for a safe version that returns `None` if the input list is empty.
+   * @see [[fromList]] for a safe version that returns `None` if the input list is empty.
    */
   def fromListUnsafe[A](l: List[A]): NonEmptyList[A] =
     l match {

@@ -31,10 +31,8 @@ import scala.annotation.tailrec
  *
  * Allows application of a function in an Applicative context to a value in an Applicative context
  *
- * @see
- *   [[https://www.cs.ox.ac.uk/jeremy.gibbons/publications/iterator.pdf The Essence of the Iterator Pattern]]
- * @see
- *   [[http://staff.city.ac.uk/~ross/papers/Applicative.pdf Applicative programming with effects]]
+ * @see [[https://www.cs.ox.ac.uk/jeremy.gibbons/publications/iterator.pdf The Essence of the Iterator Pattern]]
+ * @see [[http://staff.city.ac.uk/~ross/papers/Applicative.pdf Applicative programming with effects]]
  *
  * Must obey the laws defined in cats.laws.ApplicativeLaws.
  */
