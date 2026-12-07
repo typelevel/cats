@@ -1,4 +1,4 @@
-# Cats
+# Introduction
 
 ![Cats graphic](https://typelevel.org/cats/img/cats2.png)
 
