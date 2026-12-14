@@ -178,7 +178,7 @@ Below are quick html and markdown snippets to use the badge in your own project.
 ![Cats Friendly Badge](https://typelevel.org/cats/img/cats-badge-tiny.png)
 ```
 
-[Cats]: index.md "Cats"
+[Cats]: intro.md "Cats"
 [Fs2]: https://fs2.io "Fs2"
 [Kafka]: https://kafka.apache.org/ "Kafka"
 [Monix]: https://monix.io/ "Monix"
@@ -186,4 +186,3 @@ Below are quick html and markdown snippets to use the badge in your own project.
 [Cats Effect]: https://typelevel.org/cats-effect/ "Cats Effect"
 [Circe]: https://circe.github.io/circe/ "Circe"
 [Log4Cats]: https://typelevel.org/log4cats/ "Log4Cats"
-
