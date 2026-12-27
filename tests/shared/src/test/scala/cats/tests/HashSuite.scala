@@ -30,6 +30,11 @@ import cats.syntax.hash.*
 
 class HashSuite extends CatsSuite {
 
+  test("signed zeros have the same hash") {
+    assertEquals(0.0.hash, (-0.0).hash)
+    assertEquals(0.0f.hash, (-0.0f).hash)
+  }
+
   {
     Invariant[Hash]
     Contravariant[Hash]
