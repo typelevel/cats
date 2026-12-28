@@ -94,4 +94,47 @@ class ArraySeqSuite extends CatsSuite {
       assert(MonoidK[ArraySeq].algebra[Int].combine(xs, ys) === (Monoid[ArraySeq[Int]].combine(xs, ys)))
     }
   }
+
+  test("traverseFilter and filterA are consistent with List, including effect order") {
+    forAll { (xs: ArraySeq[Int], f: Int => Option[Int], p: Int => Boolean) =>
+      def logged[A](g: Int => A)(i: Int): (List[Int], A) = (List(i), g(i))
+
+      val (tfLog, tfResult) = TraverseFilter[ArraySeq].traverseFilter(xs)(logged(f))
+      val (tfLogL, tfResultL) = TraverseFilter[List].traverseFilter(xs.toList)(logged(f))
+      assert(tfLog === tfLogL)
+      assert(tfResult.toList === tfResultL)
+
+      val (faLog, faResult) = TraverseFilter[ArraySeq].filterA(xs)(logged(p))
+      val (faLogL, faResultL) = TraverseFilter[List].filterA(xs.toList)(logged(p))
+      assert(faLog === faLogL)
+      assert(faResult.toList === faResultL)
+    }
+  }
+
+  test("traverseFilter and filterA do not call f after the first failure") {
+    val xs = ArraySeq.untagged.tabulate(1000)(identity)
+
+    var calls = 0
+    val r1 = TraverseFilter[ArraySeq].traverseFilter(xs) { i =>
+      calls += 1
+      if (i == 3) None else Option(Option(i))
+    }
+    assert(r1.isEmpty)
+    assertEquals(calls, 4)
+
+    calls = 0
+    val r2 = TraverseFilter[ArraySeq].filterA(xs) { i =>
+      calls += 1
+      if (i == 3) None else Option(true)
+    }
+    assert(r2.isEmpty)
+    assertEquals(calls, 4)
+  }
+
+  test("traverseFilter and filterA are stack-safe on large inputs") {
+    val xs = ArraySeq.untagged.tabulate(100000)(identity)
+    val evens = xs.filter(_ % 2 == 0)
+    assert(TraverseFilter[ArraySeq].traverseFilter(xs)(i => Option(Option(i).filter(_ % 2 == 0))) === Option(evens))
+    assert(TraverseFilter[ArraySeq].filterA(xs)(i => Option(i % 2 == 0)) === Option(evens))
+  }
 }
