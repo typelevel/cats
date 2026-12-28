@@ -239,15 +239,7 @@ private[cats] object ArraySeqInstances {
               _.iterator.to(ArraySeq.untagged)
             )
           case _ =>
-            fa.foldRight(Eval.now(G.pure(ArraySeq.untagged.empty[B]))) { case (x, xse) =>
-              G.map2Eval(f(x), xse)((i, o) => i.fold(o)(_ +: o))
-            }.value
-
+            G.map(Chain.traverseFilterViaChain(fa)(f))(_.iterator.to(ArraySeq.untagged))
         }
-
-      override def filterA[G[_], A](fa: ArraySeq[A])(f: (A) => G[Boolean])(implicit G: Applicative[G]): G[ArraySeq[A]] =
-        fa.foldRight(Eval.now(G.pure(ArraySeq.untagged.empty[A]))) { case (x, xse) =>
-          G.map2Eval(f(x), xse)((b, vec) => if (b) x +: vec else vec)
-        }.value
     }
 }

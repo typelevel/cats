@@ -32,6 +32,8 @@ import cats.laws.discipline.eq.*
 import cats.syntax.all.*
 import org.scalacheck.Prop.*
 
+import scala.collection.immutable.ArraySeq
+
 trait ScalaVersionSpecificFoldableSuite { self: FoldableSuiteAdditional =>
   test("Foldable[LazyList] monadic folds stack safety")(checkMonadicFoldsStackSafety(_.to(LazyList)))
   test("Foldable[LazyList].slidingN stack safety")(checkSlidingNStackSafety(_.to(LazyList)))
@@ -243,3 +245,5 @@ trait ScalaVersionSpecificAlgebraInvariantSuite {
 class TraverseLazyListSuite extends TraverseSuite[LazyList]("LazyList")
 class TraverseLazyListSuiteUnderlying extends TraverseSuite.Underlying[LazyList]("LazyList")
 class TraverseFilterLazyListSuite extends TraverseFilterSuite[LazyList]("LazyList")
+
+class TraverseFilterArraySeqSuite extends TraverseFilterSuite[ArraySeq]("ArraySeq")
