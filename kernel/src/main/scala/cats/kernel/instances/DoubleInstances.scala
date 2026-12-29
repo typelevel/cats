@@ -36,9 +36,13 @@ class DoubleGroup extends CommutativeGroup[Double] {
 
 class DoubleOrder extends Order[Double] with Hash[Double] {
 
-  def hash(x: Double): Int = x.hashCode()
+  // Primitive equality treats both zeros alike, but Java hashes their sign bits.
+  def hash(x: Double): Int =
+    java.lang.Double.hashCode(if (x == 0.0) 0.0 else x)
+
+  // Keep signed zeros equal without changing Java's ordering of NaN.
   def compare(x: Double, y: Double): Int =
-    java.lang.Double.compare(x, y)
+    if (x == y) 0 else java.lang.Double.compare(x, y)
 
   override def eqv(x: Double, y: Double): Boolean = x == y
   override def neqv(x: Double, y: Double): Boolean = x != y
