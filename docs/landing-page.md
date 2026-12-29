@@ -2,6 +2,12 @@
   laika.firstHeaderAsTitle = false
 %}
 
+[![Typelevel Organization Project](https://img.shields.io/badge/typelevel-organization%20project-ff6169)](https://typelevel.org)
+[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/typelevel/cats/ci.yml?branch=main)](https://github.com/typelevel/cats/actions)
+[![Discord](https://img.shields.io/discord/632277896739946517?color=5865f2)](https://discord.gg/XF3CXcMzqD)
+[![Version](https://img.shields.io/maven-central/v/org.typelevel/cats-core_3?label=version&color=orange)](https://index.scala-lang.org/typelevel/cats)
+
+
 The Cats library provides tools for functional programming in [Scala](https://scala-lang.org). Add Cats to your project to:
 
 ## Make Collections More Powerful
