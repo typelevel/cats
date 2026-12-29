@@ -46,10 +46,13 @@ class FloatGroup extends CommutativeGroup[Float] {
  */
 class FloatOrder extends Order[Float] with Hash[Float] {
 
-  def hash(x: Float): Int = x.hashCode()
+  // Primitive equality treats both zeros alike, but Java hashes their sign bits.
+  def hash(x: Float): Int =
+    java.lang.Float.hashCode(if (x == 0.0f) 0.0f else x)
 
+  // Keep signed zeros equal without changing Java's ordering of NaN.
   def compare(x: Float, y: Float): Int =
-    java.lang.Float.compare(x, y)
+    if (x == y) 0 else java.lang.Float.compare(x, y)
 
   override def eqv(x: Float, y: Float): Boolean = x == y
   override def neqv(x: Float, y: Float): Boolean = x != y

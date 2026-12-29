@@ -76,6 +76,21 @@ class OrderSuite extends CatsSuite {
     assert(OrderOfCmpSub.gt(OrderSuite.CmpSub(2, "ignored"), OrderSuite.CmpSub(1, "ignored")))
     assert(OrderOfCmpSub.eqv(OrderSuite.CmpSub(1, "a"), OrderSuite.CmpSub(1, "b")))
   }
+
+  // Regression for #4807.
+  test("signed zeros compare equally in either order, including inside Option") {
+    def check[A: Order](x: A, y: A): Unit = {
+      assert(Order[A].eqv(x, y))
+      assert(Order[A].eqv(y, x))
+      assertEquals(Order[A].compare(x, y), 0)
+      assertEquals(Order[A].compare(y, x), 0)
+    }
+
+    check(0.0, -0.0)
+    check(0.0f, -0.0f)
+    check(Option(0.0), Option(-0.0))
+    check(Option(0.0f), Option(-0.0f))
+  }
 }
 
 object OrderSuite {

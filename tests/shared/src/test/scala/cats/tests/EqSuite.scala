@@ -27,12 +27,25 @@ import cats.kernel.laws.discipline.SerializableTests
 import cats.laws.discipline.{ContravariantMonoidalTests, DeferTests, MiniInt}
 import cats.laws.discipline.arbitrary.*
 import cats.laws.discipline.eq.*
+import cats.syntax.eq.*
 
 class EqSuite extends CatsSuite {
   Invariant[Eq]
   Contravariant[Eq]
   Semigroupal[Eq]
   ContravariantSemigroupal[Eq]
+
+  test("signed zeros are equal in either order, including inside Option") {
+    def check[A: Eq](x: A, y: A): Unit = {
+      assert(x === y)
+      assert(y === x)
+    }
+
+    check(0.0, -0.0)
+    check(0.0f, -0.0f)
+    check(Option(0.0), Option(-0.0))
+    check(Option(0.0f), Option(-0.0f))
+  }
 
   checkAll("Eq", ContravariantMonoidalTests[Eq].contravariantMonoidal[MiniInt, Boolean, Boolean])
   checkAll("ContravariantMonoidal[Eq]", SerializableTests.serializable(ContravariantMonoidal[Eq]))
