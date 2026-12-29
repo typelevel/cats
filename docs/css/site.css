@@ -181,7 +181,7 @@ pre code .type-name {
 }
 
 main:not(.content) {
-  max-width: 650px;
+  max-width: 800px;
   padding-top: 40px;
   margin-bottom: 0;
 }

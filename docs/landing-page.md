@@ -29,7 +29,8 @@ case class Score(correct: Int, incorrect: Int)
 
 implicit val scoreMonoid: Monoid[Score] = new Monoid[Score] {
   def empty: Score = Score(0, 0)
-  def combine(x: Score, y: Score): Score = Score(x.correct + y.correct, x.incorrect + y.incorrect)
+  def combine(x: Score, y: Score): Score =
+    Score(x.correct + y.correct, x.incorrect + y.incorrect)
 }
 ```
 
