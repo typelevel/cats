@@ -109,7 +109,6 @@ final class ApplyFABCOps[F[_], A, B, C](private val ff: F[(A, B) => C]) extends 
    * scala> noneF.ap2(noneInt, noneInt)
    * res3: Option[Long] = None
    * }}}
-   *
    */
   def ap2(fa: F[A], fb: F[B])(implicit F: Apply[F]): F[C] = F.ap2(ff)(fa, fb)
 }

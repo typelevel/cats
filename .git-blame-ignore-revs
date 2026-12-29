@@ -27,3 +27,7 @@ cdc7d21b5cca65d410b89d480b3ccf19594946c1
 
 # Scala Steward: Reformat with scalafmt 3.10.6
 26e3b5a37f91e62927478265d87cfc2932cf27e4
+
+# Enable Scalafmt in Scaladocs [#4842]
+2e2400d53d9c49a83ffc3ca25808654b5627bf35
+e5fde6929a0e0b68aa522e392f369af85d93a401
