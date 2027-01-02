@@ -281,27 +281,42 @@ lazy val binCompatTest = project
 lazy val docs = project
   .in(file("site"))
   .enablePlugins(TypelevelSitePlugin)
-  .settings(
-    tlFatalWarnings := false,
-    mdocVariables += ("API_LINK_BASE" -> s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/${mdocVariables
-        .value("VERSION")}/"),
-    laikaConfig := {
-      import laika.config._
+  .settings {
+    import laika.config.ApiLinks
+    import laika.config.LinkConfig
+    import laika.helium.Helium
+    import org.typelevel.sbt.site.GenericSiteSettings
 
-      laikaConfig.value.withRawContent
-        .withConfigValue("version", mdocVariables.value("VERSION"))
-        .withConfigValue(
-          LinkConfig.empty
-            .addApiLinks(
-              ApiLinks(s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/${mdocVariables.value("VERSION")}/"),
-              ApiLinks(s"https://www.scala-lang.org/api/$Scala213/").withPackagePrefix("scala")
-            )
-        )
-    },
-    libraryDependencies ++= Seq(
-      "org.typelevel" %%% "discipline-munit" % disciplineMunitVersion
+    def apiUrl(version: String): String =
+      s"https://www.javadoc.io/doc/org.typelevel/cats-docs_2.13/$version/"
+
+    Seq(
+      tlFatalWarnings := false,
+      mdocVariables += ("API_LINK_BASE" -> apiUrl(mdocVariables.value("VERSION"))),
+      laikaConfig := {
+        laikaConfig.value.withRawContent
+          .withConfigValue("version", mdocVariables.value("VERSION"))
+          .withConfigValue(
+            LinkConfig.empty
+              .addApiLinks(
+                ApiLinks(apiUrl(mdocVariables.value("VERSION"))),
+                ApiLinks(s"https://www.scala-lang.org/api/$Scala213/").withPackagePrefix("scala")
+              )
+          )
+      },
+      tlSiteHelium := DocsTheme.configure(
+        Helium.defaults.extendWith(GenericSiteSettings.themeExtensions.value),
+        apiUrl(mdocVariables.value("VERSION")),
+        developers.value.map(_.name),
+        version.value,
+        tlLatestVersion.value,
+        IO.read(file("docs/img/cats-logo.svg"))
+      ),
+      libraryDependencies ++= Seq(
+        "org.typelevel" %%% "discipline-munit" % disciplineMunitVersion
+      )
     )
-  )
+  }
   .dependsOn(core.jvm, free.jvm, laws.jvm)
 
 ThisBuild / licenses := List(License.MIT)
