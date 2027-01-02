@@ -5,7 +5,7 @@ import laika.ast.LengthUnit.px
 import laika.ast.Path.Root
 import laika.ast.Styles
 import laika.helium.Helium
-import laika.helium.config._
+import laika.helium.config.*
 import laika.theme.config.Color
 
 object DocsTheme {
